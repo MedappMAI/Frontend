@@ -7,7 +7,7 @@ const createWindow = () => {
   })
   win.setMenuBarVisibility(false)
 
-  win.loadFile('docsub/index.html')
+  win.loadFile('docmain/index.html')
   // win.
 }
 
