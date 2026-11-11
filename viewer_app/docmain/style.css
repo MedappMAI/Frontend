@@ -1,0 +1,106 @@
+.screen {
+    background-color: #e4f1f9;
+    width: 2400px;
+    height: 1800px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    /* overflow: hidden; */
+}
+
+.screen .spiral {
+  position: absolute;
+  top: 517px;
+  left: 50px;
+  width: 968px;
+  height: 783px;
+}
+
+.screen .rectangle {
+  position: absolute;
+  top: 920px;
+  left: 25px;
+  width: 2350px;
+  height: 836px;
+}
+
+.screen .img {
+  position: absolute;
+  top: 593px;
+  left: 868px;
+  width: 1203px;
+  height: 111px;
+}
+
+.screen .img-2 {
+  position: absolute;
+  top: 237px;
+  left: 127px;
+  width: 1325px;
+  height: 226px;
+}
+
+.screen .img-3 {
+  position: absolute;
+  top: 1035px;
+  left: 188px;
+  width: 2026px;
+  height: 271px;
+}
+
+.screen .rectangle-2 {
+  position: absolute;
+  top: 1413px;
+  left: 135px;
+  width: 2130px;
+  height: 250px;
+}
+
+.screen .image {
+  position: absolute;
+  top: 1487px;
+  left: 371px;
+  width: 1665px;
+  height: 124px;
+}
+
+.screen .group {
+  position: absolute;
+  top: 26px;
+  left: 2135px;
+  width: 222px;
+  height: 94px;
+}
+
+.screen .heavy-waves {
+  position: absolute;
+  top: 0;
+  left: 1741px;
+  width: 659px;
+  height: 593px;
+}
+
+.screen .star {
+  position: absolute;
+  top: 404px;
+  left: 1560px;
+  width: 94px;
+  height: 122px;
+}
+
+.screen .star-2 {
+  position: absolute;
+  top: 787px;
+  left: 1261px;
+  width: 29px;
+  height: 39px;
+}
+
+.screen .star-3 {
+  position: absolute;
+  top: 85px;
+  left: 586px;
+  width: 62px;
+  height: 83px;
+}
