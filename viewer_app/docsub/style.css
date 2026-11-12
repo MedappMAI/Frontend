@@ -1,11 +1,11 @@
 .screen {
-    background-color: #e4f1f9;
-    width: 2400px;
-    height: 1800px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: top left;
+  background-color: #e4f1f9;
+  width: 2400px;
+  height: 1800px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
 }
 
 select {
@@ -19,6 +19,20 @@ select {
   font-size: inherit;
   cursor: inherit;
   line-height: inherit;
+}
+
+input {
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  padding: 0 1em 0 0;
+  margin: 0;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: inherit;
+  line-height: inherit;
+  /* overflow:scroll */
 }
 
 option {
@@ -78,8 +92,8 @@ option {
 
 .screen .input-dropdown-text {
   top: 32px;
-  left: 49px;
-  width: 880px;
+  left: 32px;
+  width: 930px;
   color: #1e2433;
   font-size: 90px;
   letter-spacing: 0;

@@ -91,7 +91,7 @@ function deleteDropdown(dropdown)
     dropdown.remove();
 }
 
-function makeInputDropdown(options)
+function makeInputDropdown(list, placeholder)
 {
     const container = document.createElement("div");
     container.className = "input-dropdown-container";
@@ -100,14 +100,10 @@ function makeInputDropdown(options)
     bg.className = "input-dropdown-bg";
     container.appendChild(bg);
 
-    const dropdown = document.createElement("select");
+    const dropdown = document.createElement("input");
     dropdown.className = "input-dropdown-text";
-    for(let i = 0; i < options.length; i++)
-    {
-        const opt = document.createElement("option");
-        opt.appendChild(document.createTextNode(options[i]));
-        dropdown.appendChild(opt);
-    }
+    dropdown.placeholder = placeholder;
+    dropdown.setAttribute("list", list);
     container.appendChild(dropdown);
 
     const del = document.createElement("img");
@@ -121,9 +117,9 @@ function makeInputDropdown(options)
     return container;
 }
 
-function addInputDropdown(listID, options)
+function addInputDropdown(listID, dataList, placeholder)
 {
-    const dropdown = makeInputDropdown(options);
+    const dropdown = makeInputDropdown(dataList, placeholder);
 
     const list = document.getElementById(listID);
     const pluses = list.getElementsByClassName("input-plus");
@@ -141,16 +137,34 @@ function addInputDropdown(listID, options)
 
 function addMedicineDropdown()
 {
-    addInputDropdown("medicine-column", getMedicineOptions());
+    addInputDropdown("medicine-column", "medicine", "ВВЕДИТЕ ПРЕПАРАТ");
 }
 
 function addDiagnosisDropdown()
 {
-    addInputDropdown("diagnosis-column", getDiagnosisOptions());
+    addInputDropdown("diagnosis-column", "diagnosis", "ВВЕДИТЕ ДИАГНОЗ");
+}
+
+function addDataList(id, options)
+{
+    const list = document.createElement("datalist");
+    list.id = id;
+    for(let i = 0; i < options.length; i++)
+    {
+        const opt = document.createElement("option");
+        opt.value = options[i];
+        // opt.appendChild(document.createTextNode(options[i]));
+        list.appendChild(opt);
+    }
+
+    document.body.appendChild(list);
 }
 
 function onLoad()
 {
+    addDataList("medicine", getMedicineOptions());
+    addDataList("diagnosis", getDiagnosisOptions());
+
     addMedicineDropdown();
     addDiagnosisDropdown();
 }
