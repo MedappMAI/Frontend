@@ -1,0 +1,52 @@
+
+    <!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="../globals.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="screen" >
+            <!-- <div class="text-wrapper" >Версия 1.1.1</div> -->
+            <div class="top-bar" >
+                <img class="back-arrow" src="img/image.svg" />
+                <div class="top-bar-bg" ></div>
+                <div class="save-button" >
+                    <div class="save-button-bg" ></div>
+                    <div class="save-button-text" >Сохранить</div>
+                </div>
+                <div class="undo-button" >
+                    <div class="undo-button-bg" ></div>
+                    <div class="undo-button-text" >Отменить</div>
+                </div>
+                <div class="new-interaction-button" onclick="newInteraction();">
+                    <div class="new-interaction-button-bg" ></div>
+                    <div class="new-interaction-button-text" >Добавить взаимодействие</div>
+                </div>
+            </div>
+            <div class="interactions-list" id="interactions-list">
+                <div class="interaction-header">
+                    <img class="interaction-bg" src="img/rectangle-98.svg" />
+                    <div class="interaction-components" >Взаимодействующие препараты и болезни</div>
+                    <div class="interaction-comment" >Комментарий</div>
+                    <div class="interaction-danger" >Уровень опастности</div>
+                </div>
+            </div>
+            <!-- <div class="group-2" >
+                <img class="vector" src="img/vector-2.svg" />
+                <img class="vector-2" src="img/vector-3.svg" />
+            </div>
+            <div class="group-3" >
+                <img class="vector-3" src="img/vector.svg" />
+                <img class="vector-4" src="img/vector-4.svg" />
+            </div> -->
+            <!-- <img class="field-arrow" src="img/field-arrow.svg" />
+            <img class="field-arrow-2" src="img/field-arrow-3.svg" />
+            <img class="field-arrow-3" src="img/field-arrow-2.svg" /> -->
+        </div>
+        <script src="../resizer.js"></script>
+        <script src="dbeditor.js"></script>
+    </body>
+</html>

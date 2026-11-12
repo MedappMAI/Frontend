@@ -11,7 +11,7 @@
 select {
   appearance: none;
   background-color: transparent;
-  /* border: none; */
+  border: none;
   padding: 0 1em 0 0;
   margin: 0;
   width: 100%;
@@ -22,7 +22,7 @@ select {
 }
 
 option {
-  font-size: 50%;
+  font-size: 25%;
 }
 
 /* ===========INPUT BLOCK=========== */
