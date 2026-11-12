@@ -8,67 +8,89 @@
     </head>
     <body>
         <div class="screen" >
-            <!-- <div class="group" >
-                <img class="line" src="img/begin-button.png" />
-                <img class="polygon" src="img/begin-button.png.svg" />
-                <img class="img" src="img/polygon-3-2.svg" />
-                <div class="rectangle" ></div>
-            </div> -->
-            <div class="div" >
-                <img class="img-2" src="img/rectangle-98.svg" />
-                <div class="text-wrapper" >Взаимодействующие препараты и болезни</div>
-                <div class="text-wrapper-2" >Комментарий</div>
-                <div class="text-wrapper-3" >Уровень опастности</div>
-                <div class="text-wrapper-4" >J45, Пропранолол</div>
-                <div class="text-wrapper-5" >N18, Метформин</div>
-                <div class="text-wrapper-6" >Бронхоспазм</div>
-                <div class="text-wrapper-7" >Лактатацидоз</div>
-                <div class="text-wrapper-8" >Contraindicated</div>
-                <div class="text-wrapper-9" >Contraindicated</div>
-                <div class="j" >J45, Бета-блокаторы <br/>(неселективные)</div>
-                <div class="text-wrapper-10" >Бронхоспазм</div>
-                <div class="text-wrapper-11" >Contraindicated</div>
-                <div class="text-wrapper-12" >НПВС, Варфарин</div>
-                <div class="text-wrapper-13" >Major</div>
-                <div class="text-wrapper-14" >Риск ЖКТ-кровотече-ния</div>
-                <div class="text-wrapper-15" >Макролиды, Симвастат-ин</div>
-                <div class="text-wrapper-16" >Major</div>
-                <div class="text-wrapper-17" >Ингибирование CYP3A4, рабдомиолиз</div>
-                <div class="text-wrapper-18" >Ингибиторы МАО, Тирамин</div>
-                <div class="text-wrapper-19" >Major</div>
-                <div class="text-wrapper-20" >Гипертонический криз</div>
-            </div>
-            <div class="group-2" >
-                <div class="group-3" >
-                    <div class="rectangle-2" ></div>
-                    <div class="text-wrapper-21" >ПРОПРАНОЛОЛ</div>
-                    <img class="field-arrow" src="img/field-arrow.svg" />
+            <div class="input-block" >
+                <div class="input-columns">
+                    <div class="medicine-column" id="medicine-column">
+                        <!-- <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ПРЕПАРАТ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ПРЕПАРАТ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ПРЕПАРАТ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ПРЕПАРАТ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ПРЕПАРАТ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div> -->
+                        <div class="input-plus" onclick="addMedicineDropdown()">
+                            <img class="plus-vert" src="img/plus-1.svg" />
+                            <img class="plus-horiz" src="img/plus-2.svg" />
+                        </div>
+                    </div>
+                    <div class="diagnosis-column" id="diagnosis-column">
+                        <!-- <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ДИАГНОЗ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ДИАГНОЗ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div>
+                        <div class="input-dropdown-container" >
+                            <div class="input-dropdown-bg" ></div>
+                            <div class="input-dropdown-text" >ВВЕДИТЕ ДИАГНОЗ</div>
+                            <img class="field-arrow" src="img/field-arrow.svg" />
+                        </div> -->
+                        <div class="input-plus" onclick="addDiagnosisDropdown()">
+                            <img class="plus-vert" src="img/plus-1.svg" />
+                            <img class="plus-horiz" src="img/plus-2.svg" />
+                        </div>
+                    </div>
                 </div>
-                <div class="group-4" >
-                    <div class="rectangle-2" ></div>
-                    <img class="field-arrow" src="img/field-arrow.svg" />
-                    <div class="text-wrapper-22" >ВВЕДИТЕ ДИАГНОЗ</div>
-                </div>
-                <div class="group-5" >
-                    <div class="rectangle-2" ></div>
-                    <div class="text-wrapper-21" >ВВЕДИТЕ ПРЕПАРАТ</div>
-                    <img class="field-arrow" src="img/field-arrow.svg" />
-                </div>
-                <div class="group-6" >
-                    <img class="vector" src="img/plus-1.svg" />
-                    <img class="vector-2" src="img/plus-2.svg" />
-                </div>
-                <div class="group-7" >
-                    <img class="vector" src="img/plus-1.svg" />
-                    <img class="vector-2" src="img/plus-2.svg" />
-                </div>
-                <div class="group-8" >
+                <div onclick="showInteractions()" class="interaction-button" >
                     <img class="img-2" src="img/bg-3.svg" />
-                    <div class="text-wrapper-23" >Увидеть комбинации</div>
+                    <div class="interaction-button-text" >Увидеть комбинации</div>
                 </div>
             </div>
-            <div class="text-wrapper-24" >Версия 1.1.1</div>
+            <div class="interactions-list" id="interactions-list">
+                <div class="interaction-header">
+                    <img class="interaction-bg" src="img/rectangle-98.svg" />
+                    <div class="interaction-components" >Взаимодействующие препараты и болезни</div>
+                    <div class="interaction-comment" >Комментарий</div>
+                    <div class="interaction-danger" >Уровень опастности</div>
+                </div>
+                <!-- <div class="interaction-row">
+                    <img class="interaction-bg" src="img/rectangle-98.svg" />
+                    <div class="interaction-components" >J45, Пропранолол</div>
+                    <div class="interaction-comment" >Бронхоспазм</div>
+                    <div class="interaction-danger" >Contraindicated</div>
+                </div>
+                <div class="interaction-row">
+                    <img class="interaction-bg" src="img/rectangle-98.svg" />
+                    <div class="interaction-components" >J45, Пропранолол</div>
+                    <div class="interaction-comment" >Бронхоспазм</div>
+                    <div class="interaction-danger" >Contraindicated</div>
+                </div> -->
+            </div>
+            <!-- <div class="text-wrapper-24" >Версия 1.1.1</div> -->
         </div>
         <script src="../resizer.js"></script>
+        <script src="showinteractions.js"></script>
     </body>
 </html>
