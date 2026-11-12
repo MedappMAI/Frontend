@@ -66,7 +66,7 @@ function showInteractions()
 
 function getMedicineOptions()
 {
-    const options = ["ВВЕДИТЕ ПРЕПАРАТ"];
+    const options = [];
     for(let i = 0; i < 10; i++)
     {
         options.push("medicine" + i);
@@ -77,7 +77,7 @@ function getMedicineOptions()
 
 function getDiagnosisOptions()
 {
-    const options = ["ВВЕДИТЕ ДИАГНОЗ"];
+    const options = [];
     for(let i = 0; i < 10; i++)
     {
         options.push("diagnosis" + i);
