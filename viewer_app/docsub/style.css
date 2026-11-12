@@ -215,11 +215,10 @@ option {
 
 .screen .interaction-comment {
   top: 31px;
-  left: 842px;
+  left: 862px;
   width: 483px;
   color: #1e2433;
   font-size: 78px;
-  text-align: center;
   letter-spacing: 0;
   position: absolute;
   font-family: "Oranienbaum-Regular", Helvetica;
@@ -233,7 +232,6 @@ option {
   width: 658px;
   color: #1e2433;
   font-size: 78px;
-  text-align: center;
   letter-spacing: 0;
   position: absolute;
   font-family: "Oranienbaum-Regular", Helvetica;
