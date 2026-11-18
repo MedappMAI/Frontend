@@ -11,6 +11,7 @@ function makeInteractionRow(interaction)
     const components = document.createElement("input");
     components.className = "interaction-components";
     components.placeholder = "Введите текст.";
+    components.onchange = (event) => { alert("kill"); };
     row.appendChild(components);
 
     const comment = document.createElement("input");

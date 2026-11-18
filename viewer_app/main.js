@@ -5,10 +5,10 @@ const createWindow = () => {
     width: 800,
     height: 600
   })
+  // win.webContents.openDevTools()
   win.setMenuBarVisibility(false)
 
   win.loadFile('docmain/index.html')
-  // win.
 }
 
 app.whenReady().then(() => {

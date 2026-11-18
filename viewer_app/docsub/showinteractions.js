@@ -8,12 +8,92 @@ class Interaction
     }
 }
 
-function getInteractions()
+medicineOptions = [];
+diagnosisOptions = [];
+
+function getSelectedOptionsInDropdowns(listID)
+{
+    const list = document.getElementById(listID);
+    const dropdowns = list.getElementsByClassName("input-dropdown-text");
+
+    const options = [];
+    for(let i = 0; i < dropdowns.length; i++)
+    {
+        if(dropdowns[i].value.length > 0)
+        {
+            options.push(dropdowns[i].value);
+        }
+    }
+
+    return options;
+}
+
+function getSelectedObjects()
+{
+    return [...getSelectedOptionsInDropdowns("medicine-column"), ...getSelectedOptionsInDropdowns("diagnosis-column")];
+}
+
+async function getInteractions()
 {
     const interactions = [];
-    for (let i = 0; i < 15; i++)
+    const objects = getSelectedObjects();
+
+    if(objects.length == 0)
     {
-        interactions.push(new Interaction("components" + i, "comment" + i, "danger" + i));
+        throw new Error("Объекты не выбранны.");
+    }
+    
+    const params = new URLSearchParams();
+    for(let i = 0; i < objects.length; i++)
+    {
+        params.append("objects", objects[i]);
+    }
+
+    const response = await fetch("http://185.246.118.249:8000/v1/interaction/check?" + params.toString());
+    const json = await response.json();
+
+    if(json.interactions != null)
+    {
+        for(let i = 0; i < json.interactions.length; i++)
+        {
+            const interaction = json.interactions[i];
+
+            let components = "";
+            for(let j = 0; j < interaction.participants.length; j++)
+            {
+                if(j > 0)
+                {
+                    components += ", ";
+                }
+
+                components += interaction.participants[j].name;
+            }
+            interactions.push(new Interaction(components, interaction.interaction.comment, interaction.interaction.level));
+        }
+    }
+    else
+    {
+        let message = "";
+        if(json.detail != null)
+        {
+            message = json.detail.message;
+
+            if(json.detail.missing != null && json.detail.missing.length > 0)
+            {
+                message += "\n";
+                for(let i = 0; i < json.detail.missing.length; i++)
+                {
+                    if(i > 0)
+                    {
+                        message += ", ";
+                    }
+
+                    message += json.detail.missing[i];
+                }
+            }
+        }
+
+        throw new Error(message);
     }
 
     return interactions;
@@ -47,43 +127,26 @@ function makeInteractionRow(interaction)
     return row;
 }
 
-function showInteractions()
+async function showInteractions()
 {
-    const list = document.getElementById("interactions-list");
-    const elements = list.getElementsByClassName("interaction-row");
-    for (let i = elements.length - 1; i >= 0; i--)
-    {
-        elements[i].remove();
+    try {
+        const interactions = await getInteractions();
+        
+        const list = document.getElementById("interactions-list");
+        const elements = list.getElementsByClassName("interaction-row");
+        for (let i = elements.length - 1; i >= 0; i--)
+        {
+            elements[i].remove();
+        }
+
+        for (let i = 0; i < interactions.length; i++)
+        {
+            const interaction = interactions[i];
+            list.appendChild(makeInteractionRow(interaction));
+        }
+    } catch (error) {
+        alert(error.message);
     }
-
-    const interactions = getInteractions();
-    for (let i = 0; i < interactions.length; i++)
-    {
-        const interaction = interactions[i];
-        list.appendChild(makeInteractionRow(interaction));
-    }
-}
-
-function getMedicineOptions()
-{
-    const options = [];
-    for(let i = 0; i < 10; i++)
-    {
-        options.push("medicine" + i);
-    }
-
-    return options;
-}
-
-function getDiagnosisOptions()
-{
-    const options = [];
-    for(let i = 0; i < 10; i++)
-    {
-        options.push("diagnosis" + i);
-    }
-
-    return options;
 }
 
 function deleteDropdown(dropdown)
@@ -160,13 +223,36 @@ function addDataList(id, options)
     document.body.appendChild(list);
 }
 
+async function loadObjects()
+{
+    const response = await fetch("http://185.246.118.249:8000/v1/object/all");
+    const json = await response.json();
+
+    for(let i = 0; i < json.length; i++)
+    {
+        const obj = json[i];
+
+        if(obj.type == "substance")
+        {
+            medicineOptions.push(obj.name);
+        }
+        else if(obj.type == "disease")
+        {
+            diagnosisOptions.push(obj.name);
+        }
+    }
+
+    addDataList("medicine", medicineOptions);
+    addDataList("diagnosis", diagnosisOptions);
+}
+
 function onLoad()
 {
-    addDataList("medicine", getMedicineOptions());
-    addDataList("diagnosis", getDiagnosisOptions());
 
     addMedicineDropdown();
     addDiagnosisDropdown();
+
+    loadObjects();
 }
 
 window.addEventListener("load", onLoad);

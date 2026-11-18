@@ -10,7 +10,7 @@
         <div class="screen" >
             <img class="spiral" src="img/spiral-1.svg" />
             <div class="text-wrapper" >С чем помочь сегодня?</div>
-            <div class="div" >Здравствуйте!</div>
+            <div onclick="test()" class="div" >Здравствуйте!</div>
             <div class="group" >
                 <div class="rectangle" ></div>
                 <div class="ellipse" ></div>
@@ -20,16 +20,17 @@
             <img class="img" src="img/star-24.svg" />
             <img class="star-2" src="img/star-25.svg" />
             <div class="group-2" >
-                <div class="group-3" >
-                    <a href="../pharmsub/index.html"><div class="rectangle-2" ></div></a>
-                    <a href="../pharmsub/index.html"><div class="text-wrapper-2" >Открыть базу данных</div></a>
+                <div onclick="openDB()" class="group-3" >
+                    <div class="rectangle-2" ></div>
+                    <div class="text-wrapper-2" >Открыть базу данных</div>
                 </div>
-                <div class="group-4" >
-                    <a href="../pharmsub/index.html"><div class="rectangle-2" ></div></a>
-                    <a href="../pharmsub/index.html"><div class="text-wrapper-3" >Создать новую базу данных</div></a>
+                <div onclick="newDB()" class="group-4" >
+                    <div class="rectangle-2" ></div>
+                    <div class="text-wrapper-3" >Создать новую базу данных</div>
                 </div>
             </div>
         </div>
+        <script src="dbopener.js"></script>
         <script src="../resizer.js"></script>
     </body>
 </html>

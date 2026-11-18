@@ -127,6 +127,7 @@
   height: 220px;
   position: relative;
   margin-top: 127px;
+  cursor: pointer;
 }
 
 .screen .rectangle-2 {
@@ -157,6 +158,7 @@
   width: 2157px;
   height: 220px;
   position: relative;
+  cursor: pointer;
 }
 
 .screen .text-wrapper-3 {
