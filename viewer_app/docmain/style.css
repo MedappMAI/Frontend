@@ -1,106 +1,139 @@
+body {
+  display: grid;
+  justify-items: center;
+}
+
 .screen {
-    background-color: #e4f1f9;
-    width: 2400px;
-    height: 1800px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: top left;
-    /* overflow: hidden; */
+  position: relative;
+  width: min(100%, max(32rem, 133.33vh));
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+}
+
+.begin-link {
+  position: absolute;
+  z-index: 1;
+  top: 78.5%;
+  left: 5.625%;
+  width: 88.75%;
+  min-height: 44px;
+  aspect-ratio: 213 / 25;
+  display: grid;
+  place-items: center;
+  background: url("img/begin-button.png") center / 100% 100% no-repeat;
+}
+
+.begin-link img {
+  display: block;
+  width: 78%;
 }
 
 .screen .spiral {
   position: absolute;
-  top: 517px;
-  left: 50px;
-  width: 968px;
-  height: 783px;
+  top: 28.7222%;
+  left: 2.0833%;
+  width: 40.3333%;
+  height: 43.5000%;
 }
 
 .screen .rectangle {
   position: absolute;
-  top: 920px;
-  left: 25px;
-  width: 2350px;
-  height: 836px;
+  top: 51.1111%;
+  left: 1.0417%;
+  width: 97.9167%;
+  height: 46.4444%;
 }
 
 .screen .img {
   position: absolute;
-  top: 593px;
-  left: 868px;
-  width: 1203px;
-  height: 111px;
+  top: 32.9444%;
+  left: 36.1667%;
+  width: 50.1250%;
+  height: 6.1667%;
 }
 
 .screen .img-2 {
   position: absolute;
-  top: 237px;
-  left: 127px;
-  width: 1325px;
-  height: 226px;
+  top: 13.1667%;
+  left: 5.2917%;
+  width: 55.2083%;
+  height: 12.5556%;
 }
 
 .screen .img-3 {
   position: absolute;
-  top: 1035px;
-  left: 188px;
-  width: 2026px;
-  height: 271px;
+  top: 57.5000%;
+  left: 7.8333%;
+  width: 84.4167%;
+  height: 15.0556%;
 }
 
-.screen .rectangle-2 {
+.screen .viewer-controls {
   position: absolute;
-  top: 1413px;
-  left: 135px;
-  width: 2130px;
-  height: 250px;
+  z-index: 2;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
-.screen .image {
-  position: absolute;
-  top: 1487px;
-  left: 371px;
-  width: 1665px;
-  height: 124px;
+.dark-theme .rectangle {
+  display: none;
 }
 
-.screen .group {
+.dark-theme .screen::before {
+  content: "";
   position: absolute;
-  top: 26px;
-  left: 2135px;
-  width: 222px;
-  height: 94px;
+  top: 51.1111%;
+  left: 1.0417%;
+  width: 97.9167%;
+  height: 46.4444%;
+  background: var(--sub-bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 1rem;
+}
+
+.dark-theme .img,
+.dark-theme .img-2,
+.dark-theme .img-3 {
+  filter: brightness(0) invert(1);
+}
+
+.dark-theme .begin-link {
+  background: var(--action-color);
+  border-radius: 0.75rem;
+}
+
+.dark-theme .begin-link img {
+  filter: brightness(0);
 }
 
 .screen .heavy-waves {
   position: absolute;
   top: 0;
-  left: 1741px;
-  width: 659px;
-  height: 593px;
+  left: 72.5417%;
+  width: 27.4583%;
+  height: 32.9444%;
 }
 
 .screen .star {
   position: absolute;
-  top: 404px;
-  left: 1560px;
-  width: 94px;
-  height: 122px;
+  top: 22.4444%;
+  left: 65.0000%;
+  width: 3.9167%;
+  height: 6.7778%;
 }
 
 .screen .star-2 {
   position: absolute;
-  top: 787px;
-  left: 1261px;
-  width: 29px;
-  height: 39px;
+  top: 43.7222%;
+  left: 52.5417%;
+  width: 1.2083%;
+  height: 2.1667%;
 }
 
 .screen .star-3 {
   position: absolute;
-  top: 85px;
-  left: 586px;
-  width: 62px;
-  height: 83px;
+  top: 4.7222%;
+  left: 24.4167%;
+  width: 2.5833%;
+  height: 4.6111%;
 }

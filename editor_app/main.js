@@ -3,6 +3,9 @@ const { app, BrowserWindow, ipcMain, dialog } = require('electron/main');
 const path = require("path");
 const fs = require("node:fs");
 
+const iconPath = path.join(__dirname, "assets", "icon.png");
+let darkTheme = false;
+
 let db = new sqlite.DatabaseSync(":memory:");
 let dbPath = null;
 
@@ -10,17 +13,38 @@ const createWindow = () => {
     const win = new BrowserWindow({
         width: 800,
         height: 600,
+        icon: iconPath,
         webPreferences: {
             preload: path.join(__dirname, "preload.js")
         }
     });
-    win.webContents.openDevTools();
     win.setMenuBarVisibility(false);
 
     win.loadFile('pharmmain/index.html');
 };
 
 app.whenReady().then(() => {
+    app.dock?.setIcon(iconPath);
+    const themePath = path.join(app.getPath('userData'), 'editor-theme');
+    try {
+        darkTheme = fs.readFileSync(themePath, 'utf8') === 'dark';
+    } catch (error) {
+        if (error.code !== 'ENOENT') console.error(error);
+    }
+
+    ipcMain.on('editor-theme:get', (event) => {
+        event.returnValue = darkTheme;
+    });
+    ipcMain.on('editor-theme:set', (_event, enabled) => {
+        if (typeof enabled !== 'boolean') return;
+        darkTheme = enabled;
+        try {
+            fs.writeFileSync(themePath, enabled ? 'dark' : 'light');
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
     createWindow();
 
     app.on('activate', () => {

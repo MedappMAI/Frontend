@@ -18,3 +18,7 @@ contextBridge.exposeInMainWorld('database', {
     deleteObject: (id) => ipcRenderer.invoke('delete-object', id),
     deleteInteractionObjectsByInteractionID: (id) => ipcRenderer.invoke('delete-interaction-objects-by-interaction-id', id),
 });
+contextBridge.exposeInMainWorld('editorTheme', {
+    isDark: () => ipcRenderer.sendSync('editor-theme:get'),
+    setDark: (enabled) => ipcRenderer.send('editor-theme:set', enabled)
+});
