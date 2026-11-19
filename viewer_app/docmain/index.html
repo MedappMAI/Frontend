@@ -18,14 +18,37 @@
             <a class="begin-link" href="../docsub/index.html">
                 <img src="img/begin-text.png" alt="Начать" />
             </a>
-            <label class="theme-toggle">
-                <input type="checkbox" role="switch" aria-label="Тёмная тема" />
-                <span class="theme-toggle-track" aria-hidden="true"></span>
-            </label>
+            <div class="viewer-controls">
+                <button id="open-settings" class="settings-button" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+                <label class="theme-toggle">
+                    <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                    <span class="theme-toggle-track" aria-hidden="true"></span>
+                </label>
+            </div>
             <img class="heavy-waves" src="img/heavy-waves.png" alt="" />
             <img class="star" src="img/star-23.png" alt="" />
             <img class="star-2" src="img/star-24.png" alt="" />
             <img class="star-3" src="img/star-25.png" alt="" />
         </div>
+        <dialog id="viewer-settings" aria-labelledby="settings-title">
+            <form id="settings-form">
+                <h2 id="settings-title">Настройки</h2>
+                <label for="interaction-mode">Источник данных для проверки</label>
+                <select id="interaction-mode">
+                    <option value="api">Сервер API</option>
+                    <option value="local">Локальная база SQLite</option>
+                </select>
+                <div id="local-database-settings" hidden>
+                    <button id="choose-database" type="button">Выбрать файл базы</button>
+                    <p id="selected-database"></p>
+                </div>
+                <p id="settings-error" role="alert"></p>
+                <div class="settings-actions">
+                    <button type="submit">Сохранить</button>
+                    <button id="close-settings" type="button">Отмена</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="../settings.js"></script>
     </body>
 </html>

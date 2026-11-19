@@ -129,3 +129,74 @@ body {
 #database-version:focus + #database-loaded-at {
   visibility: visible;
 }
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.viewer-controls .settings-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--sub-bg-color);
+  color: var(--text-color);
+  font: 1.375rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#viewer-settings {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.875rem;
+  background: var(--sub-bg-color);
+  color: var(--text-color);
+  font: 1rem system-ui, sans-serif;
+}
+
+#viewer-settings::backdrop {
+  background: rgb(30 36 51 / 55%);
+}
+
+#settings-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#settings-form h2,
+#settings-form p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#settings-form p:empty {
+  display: none;
+}
+
+#settings-form select,
+#settings-form button {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--main-background-color);
+  color: inherit;
+  font: inherit;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#settings-form button[type="submit"] {
+  background: var(--action-color);
+  color: var(--action-text-color);
+}

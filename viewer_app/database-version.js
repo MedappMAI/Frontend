@@ -3,7 +3,11 @@ async function showDatabaseVersion() {
   const tooltip = document.getElementById('database-loaded-at');
 
   try {
-    const { version, loaded_at } = await window.viewerApi.getDatabaseVersion();
+    const { version, loaded_at, localFile } = await window.viewerApi.getDatabaseVersion();
+    if (localFile) {
+      label.textContent = `Локальная база данных · ${localFile}`;
+      return;
+    }
     if (typeof version !== 'string' || !version.trim()) throw new Error('Invalid database version');
     label.textContent = `Версия базы данных ${version}`;
 

@@ -21,11 +21,11 @@ function getSelectedOptionsInDropdowns(listID)
     {
         if(dropdowns[i].value.length > 0)
         {
-            options.push(dropdowns[i].value);
+            options.push(dropdowns[i].value.trim());
         }
     }
 
-    return options;
+    return options.filter(Boolean);
 }
 
 function getSelectedObjects()
@@ -43,16 +43,9 @@ async function getInteractions()
         throw new Error("Объекты не выбранны.");
     }
     
-    const params = new URLSearchParams();
-    for(let i = 0; i < objects.length; i++)
-    {
-        params.append("objects", objects[i]);
-    }
+    const json = await window.viewerApi.checkInteractions(objects);
 
-    const response = await fetch("http://185.246.118.249:8000/v1/interaction/check?" + params.toString());
-    const json = await response.json();
-
-    if(json.interactions != null)
+    if(Array.isArray(json?.interactions))
     {
         for(let i = 0; i < json.interactions.length; i++)
         {
@@ -73,8 +66,8 @@ async function getInteractions()
     }
     else
     {
-        let message = "";
-        if(json.detail != null)
+        let message = "Не удалось получить результат проверки.";
+        if(json?.detail?.message)
         {
             message = json.detail.message;
 
@@ -218,8 +211,8 @@ function addDataList(id, options)
 
 async function loadObjects()
 {
-    const response = await fetch("http://185.246.118.249:8000/v1/object/all");
-    const json = await response.json();
+    const json = await window.viewerApi.getObjects();
+    if (!Array.isArray(json)) throw new Error("Некорректный справочник.");
 
     for(let i = 0; i < json.length; i++)
     {
@@ -245,7 +238,10 @@ function onLoad()
     addMedicineDropdown(false);
     addDiagnosisDropdown(false);
 
-    loadObjects();
+    loadObjects().catch(() => {
+        document.getElementById("catalog-status").textContent =
+            "Не удалось загрузить справочник из выбранного источника.";
+    });
 }
 
 window.addEventListener("load", onLoad);

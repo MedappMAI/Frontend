@@ -10,10 +10,13 @@
     </head>
     <body>
         <main class="screen">
-            <label class="theme-toggle">
-                <input type="checkbox" role="switch" aria-label="Тёмная тема" />
-                <span class="theme-toggle-track" aria-hidden="true"></span>
-            </label>
+            <div class="viewer-controls">
+                <button id="open-settings" class="settings-button" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+                <label class="theme-toggle">
+                    <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                    <span class="theme-toggle-track" aria-hidden="true"></span>
+                </label>
+            </div>
             <div class="input-block">
                 <div class="input-columns">
                     <div class="input-column" id="medicine-column">
@@ -27,6 +30,7 @@
                 </div>
                 <button class="interaction-button" type="button" onclick="showInteractions()">Увидеть комбинации</button>
             </div>
+            <p id="catalog-status" role="status"></p>
             <div class="interactions-list" id="interactions-list">
                 <div class="interaction-header">
                     <div id="interaction-components">Взаимодействующие препараты и болезни</div>
@@ -41,5 +45,25 @@
             <time id="database-loaded-at" hidden></time>
         </footer>
         <script src="../database-version.js"></script>
+        <dialog id="viewer-settings" aria-labelledby="settings-title">
+            <form id="settings-form">
+                <h2 id="settings-title">Настройки</h2>
+                <label for="interaction-mode">Источник данных для проверки</label>
+                <select id="interaction-mode">
+                    <option value="api">Сервер API</option>
+                    <option value="local">Локальная база SQLite</option>
+                </select>
+                <div id="local-database-settings" hidden>
+                    <button id="choose-database" type="button">Выбрать файл базы</button>
+                    <p id="selected-database"></p>
+                </div>
+                <p id="settings-error" role="alert"></p>
+                <div class="settings-actions">
+                    <button type="submit">Сохранить</button>
+                    <button id="close-settings" type="button">Отмена</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="../settings.js"></script>
     </body>
 </html>
