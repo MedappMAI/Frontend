@@ -92,3 +92,40 @@ a {
   font-family: "Oranienbaum-Regular";
   src: url("Oranienbaum-Regular.ttf") format("truetype");
 }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.database-footer {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  max-width: 100%;
+  padding: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 0.875rem system-ui, sans-serif;
+}
+
+#database-loaded-at {
+  position: absolute;
+  bottom: calc(100% - 0.5rem);
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--sub-bg-color);
+  visibility: hidden;
+}
+
+#database-version:hover + #database-loaded-at,
+#database-version:focus + #database-loaded-at {
+  visibility: visible;
+}

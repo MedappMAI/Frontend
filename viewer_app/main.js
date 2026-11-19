@@ -38,6 +38,15 @@ app.whenReady().then(() => {
     }
   });
 
+  ipcMain.handle('viewer-api:database-version', async () => {
+    const response = await fetch('http://185.246.118.249:8000/v1/database/version', {
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { version, loaded_at } = await response.json();
+    return { version, loaded_at };
+  });
+
   createWindow()
 
   app.on('activate', () => {
