@@ -1,36 +1,29 @@
-    <!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="ru">
     <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta charset="utf-8" />
-        <link rel="stylesheet" href="../globals.css">
-        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Редактор базы данных</title>
+        <script src="../theme.js"></script>
+        <link rel="stylesheet" href="../globals.css" />
+        <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <div class="screen" >
-            <img class="spiral" src="img/spiral-1.svg" />
-            <div class="text-wrapper" >С чем помочь сегодня?</div>
-            <div class="div" >Здравствуйте!</div>
-            <div class="group" >
-                <div class="rectangle" ></div>
-                <div class="ellipse" ></div>
+        <main class="screen welcome">
+            <img class="heavy-waves" src="img/heavy-waves.svg" alt="" />
+            <label class="theme-toggle">
+                <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                <span class="theme-toggle-track" aria-hidden="true"></span>
+            </label>
+            <div class="welcome-heading">
+                <h1>Здравствуйте!</h1>
+                <p>С чем помочь сегодня?</p>
             </div>
-            <img class="heavy-waves" src="img/heavy-waves.svg" />
-            <img class="star" src="img/star-23.svg" />
-            <img class="img" src="img/star-24.svg" />
-            <img class="star-2" src="img/star-25.svg" />
-            <div class="group-2" >
-                <div onclick="openDB()" class="group-3" >
-                    <div class="rectangle-2" ></div>
-                    <div class="text-wrapper-2" >Открыть базу данных</div>
-                </div>
-                <div onclick="newDB()" class="group-4" >
-                    <div class="rectangle-2" ></div>
-                    <div class="text-wrapper-3" >Создать новую базу данных</div>
-                </div>
+            <div class="database-actions">
+                <button class="primary" type="button" onclick="openDB()">Открыть базу данных</button>
+                <button type="button" onclick="newDB()">Создать новую базу данных</button>
             </div>
-        </div>
+        </main>
         <script src="dbopener.js"></script>
-        <script src="../resizer.js"></script>
     </body>
 </html>
