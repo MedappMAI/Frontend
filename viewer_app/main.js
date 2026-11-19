@@ -3,12 +3,14 @@ const { app, BrowserWindow, ipcMain } = require('electron/main')
 const fs = require('node:fs');
 const path = require('node:path');
 
+const iconPath = path.join(__dirname, "assets", "icon.png");
 let darkTheme = false;
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
     height: 600,
+    icon: iconPath,
     webPreferences: { preload: path.join(__dirname, "preload.js") }
   })
   // win.webContents.openDevTools()
@@ -18,6 +20,7 @@ const createWindow = () => {
 }
 
 app.whenReady().then(() => {
+  app.dock?.setIcon(iconPath);
   const themePath = path.join(app.getPath('userData'), 'viewer-theme');
   try {
     darkTheme = fs.readFileSync(themePath, 'utf8') === 'dark';
