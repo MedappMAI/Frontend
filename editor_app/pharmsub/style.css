@@ -470,6 +470,7 @@ input {
   left: 120px;
   width: 497px;
   height: 94px;
+  cursor:pointer;
 }
 
 .screen .save-button-bg {
