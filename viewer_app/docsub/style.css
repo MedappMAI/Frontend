@@ -1,254 +1,124 @@
 .screen {
-  background-color: #e4f1f9;
-  width: 2400px;
-  height: 1800px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: top left;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  color: var(--text-color);
+  font: 1.125rem "Oranienbaum-Regular", Georgia, serif;
 }
 
-select {
-  appearance: none;
-  background-color: transparent;
-  border: none;
-  padding: 0 1em 0 0;
+.input-block,
+.interaction-header,
+.interaction-row {
+  background: var(--sub-bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 0.875rem;
+}
+
+.input-block {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  margin-block-end: 1.25rem;
+}
+
+.input-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 2rem);
+}
+
+.input-column {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+}
+
+.input-column h2 {
   margin: 0;
-  width: 100%;
-  font-family: inherit;
-  font-size: inherit;
-  cursor: inherit;
-  line-height: inherit;
+  font-size: 1.25rem;
 }
 
-input {
-  appearance: none;
-  background-color: transparent;
-  border: none;
-  padding: 0 1em 0 0;
-  margin: 0;
-  width: 100%;
-  font-family: inherit;
-  font-size: inherit;
-  cursor: inherit;
-  line-height: inherit;
-  /* overflow:scroll */
+.input-dropdown-container {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
 }
 
-option {
-  font-size: 25%;
+.input-dropdown-text {
+  min-width: 0;
+  flex: 1;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
 
-/* ===========INPUT BLOCK=========== */
-.screen .input-block {
-  position: relative;
-  top: 56px;
-  left: 55px;
-  width: 2290px;
-  height: 911px;
-  background-color: #fefeff;
-  border-radius: 28px;
-  border: 17px solid;
-  border-color: #6c809a;
-
-  margin: 0 0 120px 0;
-  /* overflow: auto; */
-  /* float: */
-  /* display:inline-block; */
-}
-
-.screen .input-columns {
-  position: relative;
-  width: 2290px;
-  height: 670px;
-  overflow: scroll;
-}
-
-.screen .medicine-column {
-  position: absolute;
-  top: 71px;
-  left: 71px;
-  width: 986px;
-}
-
-.screen .input-dropdown-container {
-  position: relative;
-  width: 986px;
-  height: 171px;
-  margin: 0 0 50px 0;
-}
-
-.screen .input-dropdown-bg {
-  position: absolute;
-  top: -16px;
-  left: -16px;
-  width: 1016px;
-  height: 203px;
-  background-color: #fefeff;
-  border-radius: 35px;
-  border: 16px solid;
-  border-color: #6c809a;
-}
-
-.screen .input-dropdown-text {
-  top: 32px;
-  left: 32px;
-  width: 930px;
-  color: #1e2433;
-  font-size: 90px;
-  letter-spacing: 0;
-  position: absolute;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.screen .field-arrow {
-  position: absolute;
-  width: 13.44%;
-  height: 63.74%;
-  top: 36.26%;
-  left: 86.56%;
+button {
+  min-height: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--main-background-color);
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 
-.screen .input-plus {
-  position: relative;
-  left: 443px;
-  width: 100px;
-  height: 100px;
-  cursor: pointer;
-  /* width: 5.00%;
-  height: 12.12%;
-  top: 62.13%;
-  left: 20.35%; */
+.input-plus,
+.field-arrow {
+  width: 44px;
+  font-size: 1.5rem;
 }
 
-.screen .plus-vert {
-  position: absolute;
-  width: 20px;
-  height: 100px;
-  top: 0;
-  left: 40px;
+.field-arrow {
+  flex: none;
+  border: 0;
+  background: transparent;
 }
 
-.screen .plus-horiz {
-  position: absolute;
-  width: 100px;
-  height: 20px;
-  top: 40px;
-  left: 0;
+.interaction-button {
+  justify-self: end;
+  padding: 0.625rem 1rem;
+  background: var(--text-color);
+  color: var(--sub-bg-color);
 }
 
-.screen .diagnosis-column
-{
-  position: absolute;
-  top: 71px;
-  left: 1239px;
-  width: 986px;
+.interactions-list {
+  display: grid;
+  gap: 0.5rem;
 }
 
-.screen .interaction-button {
-  position: relative;
-  left: 1513px;
-  top: 23px;
-  cursor: pointer;
-  /* width: 31.08%;
-  height: 16.47%;
-  top: 76.73%;
-  left: 66.07%; */
+.interaction-header,
+.interaction-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
-.screen .interaction-button-text {
-  top: 33px;
-  left: 35px;
-  width: 640px;
-  color: #e5f1f9;
-  font-size: 72px;
-  text-align: center;
-  letter-spacing: 0;
-  position: absolute;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  line-height: normal;
-  cursor: pointer;
+.interaction-header {
+  font-weight: bold;
 }
 
-/* ===========INTERACTIONS LIST=========== */
-.screen .interactions-list {
-  position: relative;
-  left: 55px;
-  /* width: 97.15%;
-  height: 57.52%;
-  top: 39.17%;
-  left: 0; */
-}
+@media (max-width: 36rem) {
+  .input-columns,
+  .interaction-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.screen .interaction-header {
-  margin: -20px 0;
-  position: relative;
-}
+  .interaction-header {
+    display: none;
+  }
 
-.screen .interaction-row {
-  margin: -20px 0;
-  position: relative;
-  /* padding: 30px 0; */
-  
-  /* background-color: #fefeff;
-  border-radius: 35px;
-  border: 16px solid;
-  border-color: #6c809a; */
-}
+  .interaction-row > div::before {
+    display: block;
+    content: attr(data-label);
+    font-weight: bold;
+  }
 
-.screen .interaction-components {
-  position: absolute;
-  top: 31px;
-  left: 46px;
-  width: 742px;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  color: #1e2433;
-  font-size: 78px;
-  letter-spacing: 0;
-  line-height: normal;
+  .interaction-button {
+    justify-self: stretch;
+  }
 }
-
-.screen .interaction-comment {
-  top: 31px;
-  left: 862px;
-  width: 483px;
-  color: #1e2433;
-  font-size: 78px;
-  letter-spacing: 0;
-  position: absolute;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.screen .interaction-danger {
-  top: 31px;
-  left: 1616px;
-  width: 658px;
-  color: #1e2433;
-  font-size: 78px;
-  letter-spacing: 0;
-  position: absolute;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  line-height: normal;
-}
-
-/* .screen .text-wrapper-24 {
-  top: 2600px;
-  left: 2073px;
-  color: #1e24338c;
-  font-size: 48px;
-  text-align: center;
-  letter-spacing: 4.32px;
-  white-space: nowrap;
-  position: absolute;
-  font-family: "Oranienbaum-Regular", Helvetica;
-  font-weight: 400;
-  line-height: normal;
-} */

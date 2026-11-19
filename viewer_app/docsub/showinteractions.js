@@ -104,25 +104,19 @@ function makeInteractionRow(interaction)
     const row = document.createElement("div");
     row.className = "interaction-row";
 
-    const bg = document.createElement("img");
-    bg.className = "interaction-bg";
-    bg.src = "img/rectangle-98.svg";
-    row.appendChild(bg);
+    const fields = {
+        "interaction-components": interaction.components,
+        "interaction-comment": interaction.comment,
+        "interaction-danger": interaction.danger
+    };
 
-    const components = document.createElement("div");
-    components.className = "interaction-components";
-    components.appendChild(document.createTextNode(interaction.components));
-    row.appendChild(components);
-
-    const comment = document.createElement("div");
-    comment.className = "interaction-comment";
-    comment.appendChild(document.createTextNode(interaction.comment));
-    row.appendChild(comment);
-
-    const danger = document.createElement("div");
-    danger.className = "interaction-danger";
-    danger.appendChild(document.createTextNode(interaction.danger));
-    row.appendChild(danger);
+    for (const [headingID, value] of Object.entries(fields))
+    {
+        const cell = document.createElement("div");
+        cell.dataset.label = document.getElementById(headingID).textContent;
+        cell.textContent = value;
+        row.appendChild(cell);
+    }
 
     return row;
 }
@@ -149,38 +143,34 @@ async function showInteractions()
     }
 }
 
-function deleteDropdown(dropdown)
-{
-    dropdown.remove();
-}
-
 function makeInputDropdown(list, placeholder)
 {
     const container = document.createElement("div");
     container.className = "input-dropdown-container";
 
-    const bg = document.createElement("div");
-    bg.className = "input-dropdown-bg";
-    container.appendChild(bg);
-
     const dropdown = document.createElement("input");
     dropdown.className = "input-dropdown-text";
     dropdown.placeholder = placeholder;
+    dropdown.setAttribute("aria-label", placeholder);
     dropdown.setAttribute("list", list);
     container.appendChild(dropdown);
 
-    const del = document.createElement("img");
+    const del = document.createElement("button");
+    del.type = "button";
     del.className = "field-arrow";
-    del.src = "img/field-arrow.svg";
-    del.onclick = function() {
-        deleteDropdown(this.parentNode);
-    }
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Удалить поле");
+    del.onclick = () => {
+        const addButton = container.parentElement.querySelector(".input-plus");
+        container.remove();
+        addButton.focus();
+    };
     container.appendChild(del);
 
     return container;
 }
 
-function addInputDropdown(listID, dataList, placeholder)
+function addInputDropdown(listID, dataList, placeholder, focus)
 {
     const dropdown = makeInputDropdown(dataList, placeholder);
 
@@ -195,17 +185,20 @@ function addInputDropdown(listID, dataList, placeholder)
     {
         list.appendChild(dropdown);
     }
-    dropdown.scrollIntoView();
+    if (focus)
+    {
+        dropdown.querySelector("input").focus();
+    }
 }
 
-function addMedicineDropdown()
+function addMedicineDropdown(focus = true)
 {
-    addInputDropdown("medicine-column", "medicine", "ВВЕДИТЕ ПРЕПАРАТ");
+    addInputDropdown("medicine-column", "medicine", "Введите препарат", focus);
 }
 
-function addDiagnosisDropdown()
+function addDiagnosisDropdown(focus = true)
 {
-    addInputDropdown("diagnosis-column", "diagnosis", "ВВЕДИТЕ ДИАГНОЗ");
+    addInputDropdown("diagnosis-column", "diagnosis", "Введите диагноз", focus);
 }
 
 function addDataList(id, options)
@@ -249,8 +242,8 @@ async function loadObjects()
 function onLoad()
 {
 
-    addMedicineDropdown();
-    addDiagnosisDropdown();
+    addMedicineDropdown(false);
+    addDiagnosisDropdown(false);
 
     loadObjects();
 }

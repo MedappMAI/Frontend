@@ -27,5 +27,5 @@ a {
 }
 @font-face {
   font-family: "Oranienbaum-Regular";
-  src: local("Oranienbaum-Regular");
+  src: url("Oranienbaum-Regular.ttf") format("truetype");
 }
