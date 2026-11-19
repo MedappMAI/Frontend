@@ -1,22 +1,13 @@
+undoStack = []
+
 class Interaction
-{
+{    
     constructor(id, components, comment, danger)
     {
         this.id = id;
-        this.makeInteractionRow("", comment, danger);
-        
-        const inter = this;
-        
-        this.componentsInput.value = components;
-        this.componentsInput.addEventListener("change", () => inter.componentsChanged());
-        
-        this.commentInput.value = comment;
-        this.commentInput.addEventListener("change", () => inter.commentChanged());
-        
-        this.dangerInput.value = danger;
-        this.dangerInput.addEventListener("change", () => inter.dangerChanged());
-        
+
         const list = document.getElementById("interactions-list");
+        this.makeInteractionRow(components, comment, danger);
         list.appendChild(this.row);
     }
 
@@ -30,21 +21,41 @@ class Interaction
 
     get components()
     {
-        return this.componentsInput.value;
+        return this._components;
     };
-    get comment()
+    set components(value)
     {
-        return this.commentInput.value;
-    }
-    get danger()
-    {
-        return this.dangerInput.value;
+        this._components = value;
+        this.componentsInput.value = value;
     }
 
-    makeInteractionRow()
+    get comment()
     {
+        return this._comment;
+    }
+    set comment(value)
+    {
+        this._comment = value;
+        this.commentInput.value = value;
+    }
+
+    get danger()
+    {
+        return this._danger;
+    }
+    set danger(value)
+    {
+        this._danger = value;
+        this.dangerInput.value = value;
+    }
+
+    makeInteractionRow(componentsValue, commentValue, dangerValue)
+    {
+        const inter = this;
+
         const row = document.createElement("div");
         row.className = "interaction-row";
+        this.row = row;
 
         const bg = document.createElement("img");
         bg.className = "interaction-bg";
@@ -52,78 +63,124 @@ class Interaction
         row.appendChild(bg);
 
         const components = document.createElement("input");
+        this.componentsInput = components;
         components.className = "interaction-components";
         components.placeholder = "Введите текст.";
         row.appendChild(components);
-        this.componentsInput = components;
-
+        this.components = componentsValue;
+        components.addEventListener("change", () => inter.componentsChanged());
+        
         const comment = document.createElement("input");
+        this.commentInput = comment;
         comment.className = "interaction-comment";
         comment.placeholder = "Введите текст.";
         row.appendChild(comment);
-        this.commentInput = comment;
+        this.comment = commentValue;
+        this.commentInput.addEventListener("change", () => inter.commentChanged());
 
         const danger = document.createElement("input");
+        this.dangerInput = danger;
         danger.className = "interaction-danger";
         danger.placeholder = "Введите текст.";
         row.appendChild(danger);
-        this.dangerInput = danger;
-
-        this.row = row;
+        this.danger = dangerValue;
+        this.dangerInput.addEventListener("change", () => inter.dangerChanged());
     }
 
     async componentsChanged()
     {
-        if(await this.deleteIfEmpty())
-        {
-            return;
-        }
-
         await window.database.deleteInteractionObjectsByInteractionID(this.id);
 
-        const newComponentNames = this.components.split(',').map((x) => x.trim());
-        // const newComponents = [];
-        for(let i = 0; i < newComponentNames.length; i++)
+        const oldInteractionComponents = await window.database.getInteractionComponents(this.id);
+        const inputValue = this.componentsInput.value.trim();
+        const addedObjects = [];
+
+        if(inputValue.length > 0)
         {
-            const componentName = newComponentNames[i];
-            let component = await window.database.getObjectByName(componentName);
-            if(component == null)
+            const newComponentNames = inputValue.split(',').map((x) => x.trim());
+            // const newComponents = [];
+            for(let i = 0; i < newComponentNames.length; i++)
             {
-                const response = await window.database.selectObjectType("Выберите тип для нового объекта \"" + componentName + "\"");
-                if(response.canceled)
+                const componentName = newComponentNames[i];
+                if(componentName == null || componentName.length == 0)
                 {
                     continue;
                 }
 
-                component = await window.database.createObject(componentName, response.selectedType);
-            }
+                let component = await window.database.getObjectByName(componentName);
+                if(component == null)
+                {
+                    const response = await window.database.selectObjectType("Выберите тип для нового объекта \"" + componentName + "\"");
+                    if(response.canceled)
+                    {
+                        continue;
+                    }
 
-            // newComponents.push(component);
-            await window.database.createInteractionObject(this.id, component.id);
+                    component = await window.database.createObject(componentName, response.selectedType);
+                    addedObjects.push(component);
+                }
+
+                // newComponents.push(component);
+                await window.database.createInteractionObject(this.id, component.id);
+            }
         }
         
-        // this.componentsInput.value = newComponents.map((x) => x.name).join(", ");
-        this.componentsInput.value = (await window.database.getInteractionComponents(this.id)).map((x) => x.name).join(", ");
+        const oldComponentStr = this.components;
+        this.components = (await window.database.getInteractionComponents(this.id)).map((x) => x.name).join(", ");
+        undoStack.push([async() =>
+        {
+            await window.database.deleteInteractionObjectsByInteractionID(this.id);
+            for(let i = 0; i < oldInteractionComponents.length; i++)
+            {
+                const component = oldInteractionComponents[i];
+                await window.database.createInteractionObject(this.id, component.object_id);
+            }
+
+            for(let i = 0; i < addedObjects.length; i++)
+            {
+                await window.database.deleteObject(addedObjects[i].id);
+            }
+
+            this.components = oldComponentStr;
+            this.componentsInput.focus();
+        }]);
+
+        if(inputValue.length == 0)
+        {
+            await this.deleteIfEmpty();
+        }
     }
 
     async commentChanged()
     {
-        if(await this.deleteIfEmpty())
-        {
-            return;
-        }
-
+        const oldComment = this.comment;
+        this._comment = this.commentInput.value;
+        
         await window.database.setComment(this.id, this.comment);
+        undoStack.push([async () =>
+        {
+            await window.database.setComment(this.id, oldComment);
+            this.comment = oldComment;
+            this.commentInput.focus();
+        }]);
+
+        await this.deleteIfEmpty();
     }
 
     async dangerChanged()
     {
-        if(await this.deleteIfEmpty())
-        {
-            return;
-        }
+        const oldDanger = this.danger;
+        this._danger = this.dangerInput.value;
 
         await window.database.setLevel(this.id, this.danger);
+        undoStack.push([async () =>
+        {
+            await window.database.setLevel(this.id, oldDanger);
+            this.danger = oldDanger;
+            this.dangerInput.focus();
+        }]);
+        
+        await this.deleteIfEmpty();
     }
 
     async deleteIfEmpty()
@@ -133,9 +190,58 @@ class Interaction
             return false;
         }
 
+        const oldInteractionComponents = await window.database.getInteractionComponents(this.id);
+        const oldParent = this.row.parentNode;
+        const oldNextSibling = this.row.nextSibling;
+
+        await this.delete();
+        undoStack.push([async() =>
+        {
+            await window.database.createInteractionWithID(this.id, this.comment, this.danger);
+            await window.database.deleteInteractionObjectsByInteractionID(this.id);
+            for(let i = 0; i < oldInteractionComponents.length; i++)
+            {
+                const component = oldInteractionComponents[i];
+                await window.database.createInteractionObject(this.id, component.object_id);
+            }
+
+            const list = document.getElementById("interactions-list");
+            this.makeInteractionRow(this.components, this.comment, this.danger);
+            oldParent.insertBefore(this.row, oldNextSibling);
+        }]);
+        return true;
+    }
+
+    async delete()
+    {
+        await window.database.deleteInteractionObjectsByInteractionID(this.id);
         await window.database.deleteInteraction(this.id);
         this.row.remove();
-        return true;
+    }
+}
+
+async function save()
+{
+    await window.database.save();
+}
+
+async function undo()
+{
+    if(undoStack.length == 0)
+    {
+        return;
+    }
+
+    const undoStep = undoStack.pop();
+    for(let i = undoStep.length - 1; i >= 0; i--)
+    {
+        const undoAction = undoStep[i];
+        if(undoAction == null)
+        {
+            continue;
+        }
+
+        await undoAction();
     }
 }
 
@@ -144,6 +250,11 @@ async function newInteraction()
     const dbInteraction = await window.database.createInteraction("", "");
     const interaction = await Interaction.fromSQLResult(dbInteraction);
     interaction.row.scrollIntoView();
+
+    undoStack.push([async() =>
+    {
+        interaction.delete();
+    }]);
 }
 
 async function onLoad()

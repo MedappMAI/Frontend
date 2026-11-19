@@ -205,6 +205,19 @@ ipcMain.handle("create-interaction", async(event, comment, level) =>
     return newInteraction;
 });
 
+ipcMain.handle("create-interaction-with-id", async(event, id, comment, level) =>
+{
+    if(db == null)
+    {
+        return null;
+    }
+
+    const sql = db.createTagStore();
+    sql.run`INSERT INTO interactions (id, comment, level) VALUES (${id}, ${comment}, ${level})`;
+    const newInteraction = sql.get`SELECT * FROM interactions WHERE id = ${id}`;
+    return newInteraction;
+});
+
 ipcMain.handle("create-object", async(event, name, type) =>
 {
     if(db == null)
@@ -240,6 +253,18 @@ ipcMain.handle("delete-interaction", async(event, id) =>
 
     const sql = db.createTagStore();
     sql.run`DELETE FROM interactions WHERE id = ${id}`;
+    return true;
+});
+
+ipcMain.handle("delete-object", async(event, id) =>
+{
+    if(db == null)
+    {
+        return false;
+    }
+
+    const sql = db.createTagStore();
+    sql.run`DELETE FROM objects WHERE id = ${id}`;
     return true;
 });
 
