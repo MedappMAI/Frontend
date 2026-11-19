@@ -1,7 +1,8 @@
-const { app, BrowserWindow, ipcMain } = require('electron/main')
+const { app, BrowserWindow, dialog, ipcMain } = require('electron/main')
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { registerInteractionSource } = require('./interaction-source');
 
 const iconPath = path.join(__dirname, "assets", "icon.png");
 let darkTheme = false;
@@ -41,14 +42,7 @@ app.whenReady().then(() => {
     }
   });
 
-  ipcMain.handle('viewer-api:database-version', async () => {
-    const response = await fetch('http://185.246.118.249:8000/v1/database/version', {
-      signal: AbortSignal.timeout(10000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { version, loaded_at } = await response.json();
-    return { version, loaded_at };
-  });
+  registerInteractionSource({ app, BrowserWindow, dialog, ipcMain });
 
   createWindow()
 
