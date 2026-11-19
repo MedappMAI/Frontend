@@ -3,12 +3,17 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="../theme.js"></script>
         <title>Проверка взаимодействий</title>
         <link rel="stylesheet" href="../globals.css" />
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
         <main class="screen">
+            <label class="theme-toggle">
+                <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                <span class="theme-toggle-track" aria-hidden="true"></span>
+            </label>
             <div class="input-block">
                 <div class="input-columns">
                     <div class="input-column" id="medicine-column">

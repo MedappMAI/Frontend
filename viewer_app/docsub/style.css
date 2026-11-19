@@ -6,6 +6,10 @@
   font: 1.125rem "Oranienbaum-Regular", Georgia, serif;
 }
 
+.screen .theme-toggle {
+  margin: 0 0 0.75rem auto;
+}
+
 .input-block,
 .interaction-header,
 .interaction-row {
@@ -55,7 +59,9 @@
   font: inherit;
 }
 
-button {
+.input-plus,
+.field-arrow,
+.interaction-button {
   min-height: 44px;
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
@@ -80,8 +86,8 @@ button {
 .interaction-button {
   justify-self: end;
   padding: 0.625rem 1rem;
-  background: var(--text-color);
-  color: var(--sub-bg-color);
+  background: var(--action-color);
+  color: var(--action-text-color);
 }
 
 .interactions-list {
