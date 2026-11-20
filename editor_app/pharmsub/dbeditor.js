@@ -1,4 +1,6 @@
-undoStack = []
+const undoStack = [];
+let editRevision = 0;
+let savedRevision = 0;
 
 class Interaction
 {    
@@ -51,44 +53,37 @@ class Interaction
 
     makeInteractionRow(componentsValue, commentValue, dangerValue)
     {
-        const inter = this;
-
         const row = document.createElement("div");
         row.className = "interaction-row";
         this.row = row;
 
-        const bg = document.createElement("img");
-        bg.className = "interaction-bg";
-        bg.src = "img/rectangle-98.svg";
-        row.appendChild(bg);
+        const fields = [
+            ["components", "interaction-components", componentsValue],
+            ["comment", "interaction-comment", commentValue],
+            ["danger", "interaction-danger", dangerValue]
+        ];
 
-        const components = document.createElement("input");
-        this.componentsInput = components;
-        components.className = "interaction-components";
-        components.placeholder = "Введите текст.";
-        row.appendChild(components);
-        this.components = componentsValue;
-        components.addEventListener("change", () => inter.componentsChanged());
-        
-        const comment = document.createElement("input");
-        this.commentInput = comment;
-        comment.className = "interaction-comment";
-        comment.placeholder = "Введите текст.";
-        row.appendChild(comment);
-        this.comment = commentValue;
-        this.commentInput.addEventListener("change", () => inter.commentChanged());
+        for (const [field, headingID, value] of fields)
+        {
+            const heading = document.getElementById(headingID).textContent;
+            const label = document.createElement("label");
+            const caption = document.createElement("span");
+            caption.textContent = heading;
 
-        const danger = document.createElement("input");
-        this.dangerInput = danger;
-        danger.className = "interaction-danger";
-        danger.placeholder = "Введите текст.";
-        row.appendChild(danger);
-        this.danger = dangerValue;
-        this.dangerInput.addEventListener("change", () => inter.dangerChanged());
+            const input = document.createElement("input");
+            input.setAttribute("aria-label", heading);
+            input.addEventListener("change", () => this[`${field}Changed`]());
+            this[`${field}Input`] = input;
+            this[field] = value;
+
+            label.append(caption, input);
+            row.appendChild(label);
+        }
     }
 
     async componentsChanged()
     {
+        editRevision++;
         await window.database.deleteInteractionObjectsByInteractionID(this.id);
 
         const oldInteractionComponents = await window.database.getInteractionComponents(this.id);
@@ -153,6 +148,7 @@ class Interaction
 
     async commentChanged()
     {
+        editRevision++;
         const oldComment = this.comment;
         this._comment = this.commentInput.value;
         
@@ -169,6 +165,7 @@ class Interaction
 
     async dangerChanged()
     {
+        editRevision++;
         const oldDanger = this.danger;
         this._danger = this.dangerInput.value;
 
@@ -222,7 +219,22 @@ class Interaction
 
 async function save()
 {
-    await window.database.save();
+    const revision = editRevision;
+    if (await window.database.save())
+    {
+        savedRevision = revision;
+    }
+}
+
+function backToMainMenu()
+{
+    if (editRevision !== savedRevision &&
+        !window.confirm("Есть несохранённые изменения. Вернуться в главное меню без сохранения?"))
+    {
+        return;
+    }
+
+    window.location.assign("../pharmmain/index.html");
 }
 
 async function undo()
@@ -232,6 +244,7 @@ async function undo()
         return;
     }
 
+    editRevision++;
     const undoStep = undoStack.pop();
     for(let i = undoStep.length - 1; i >= 0; i--)
     {
@@ -247,6 +260,7 @@ async function undo()
 
 async function newInteraction()
 {
+    editRevision++;
     const dbInteraction = await window.database.createInteraction("", "");
     const interaction = await Interaction.fromSQLResult(dbInteraction);
     interaction.row.scrollIntoView();

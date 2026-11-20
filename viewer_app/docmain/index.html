@@ -1,26 +1,54 @@
-    <!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="ru">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta charset="utf-8" />
+        <script src="../theme.js"></script>
+        <title>Проверка взаимодействий</title>
         <link rel="stylesheet" href="../globals.css">
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <div class="screen" >
-            <img class="spiral" src="img/spiral-1.png" />
-            <img class="rectangle" src="img/rectangle-93.png" />
-            <img class="img" src="img/how-can-i-help-you.png" />
-            <img class="img-2" src="img/hello.png" />
-            <img class="img-3" src="img/test-interactions.png" />
-            <a href="../docsub/index.html"><img class="rectangle-2" src="img/begin-button.png" /></a>
-            <a href="../docsub/index.html"><img class="image" src="img/begin-text.png" /></a>
-            <img class="group" src="img/toggle-light.png" />
-            <img class="heavy-waves" src="img/heavy-waves.png" />
-            <img class="star" src="img/star-23.png" />
-            <img class="star-2" src="img/star-24.png" />
-            <img class="star-3" src="img/star-25.png" />
+            <img class="spiral" src="img/spiral-1.png" alt="" />
+            <img class="rectangle" src="img/rectangle-93.png" alt="" />
+            <img class="img" src="img/how-can-i-help-you.png" alt="Чем могу помочь?" />
+            <img class="img-2" src="img/hello.png" alt="Здравствуйте" />
+            <img class="img-3" src="img/test-interactions.png" alt="Проверка взаимодействий" />
+            <a class="begin-link" href="../docsub/index.html">
+                <img src="img/begin-text.png" alt="Начать" />
+            </a>
+            <div class="viewer-controls">
+                <button id="open-settings" class="settings-button" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+                <label class="theme-toggle">
+                    <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                    <span class="theme-toggle-track" aria-hidden="true"></span>
+                </label>
+            </div>
+            <img class="heavy-waves" src="img/heavy-waves.png" alt="" />
+            <img class="star" src="img/star-23.png" alt="" />
+            <img class="star-2" src="img/star-24.png" alt="" />
+            <img class="star-3" src="img/star-25.png" alt="" />
         </div>
-        <script src="../resizer.js"></script>
+        <dialog id="viewer-settings" aria-labelledby="settings-title">
+            <form id="settings-form">
+                <h2 id="settings-title">Настройки</h2>
+                <label for="interaction-mode">Источник данных для проверки</label>
+                <select id="interaction-mode">
+                    <option value="api">Сервер API</option>
+                    <option value="local">Локальная база SQLite</option>
+                </select>
+                <div id="local-database-settings" hidden>
+                    <button id="choose-database" type="button">Выбрать файл базы</button>
+                    <p id="selected-database"></p>
+                </div>
+                <p id="settings-error" role="alert"></p>
+                <div class="settings-actions">
+                    <button type="submit">Сохранить</button>
+                    <button id="close-settings" type="button">Отмена</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="../settings.js"></script>
     </body>
 </html>

@@ -1,9 +1,18 @@
-const { app, BrowserWindow } = require('electron/main')
+const { app, BrowserWindow, dialog, ipcMain } = require('electron/main')
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { registerInteractionSource } = require('./interaction-source');
+
+const iconPath = path.join(__dirname, "assets", "icon.png");
+let darkTheme = false;
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
-    height: 600
+    height: 600,
+    icon: iconPath,
+    webPreferences: { preload: path.join(__dirname, "preload.js") }
   })
   // win.webContents.openDevTools()
   win.setMenuBarVisibility(false)
@@ -12,6 +21,29 @@ const createWindow = () => {
 }
 
 app.whenReady().then(() => {
+  app.dock?.setIcon(iconPath);
+  const themePath = path.join(app.getPath('userData'), 'viewer-theme');
+  try {
+    darkTheme = fs.readFileSync(themePath, 'utf8') === 'dark';
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error(error);
+  }
+
+  ipcMain.on('viewer-theme:get', (event) => {
+    event.returnValue = darkTheme;
+  });
+  ipcMain.on('viewer-theme:set', (_event, enabled) => {
+    if (typeof enabled !== 'boolean') return;
+    darkTheme = enabled;
+    try {
+      fs.writeFileSync(themePath, enabled ? 'dark' : 'light');
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  registerInteractionSource({ app, BrowserWindow, dialog, ipcMain });
+
   createWindow()
 
   app.on('activate', () => {
